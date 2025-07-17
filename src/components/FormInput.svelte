@@ -1,7 +1,7 @@
 <script lang="ts">
+  import type { FormContext } from "@/types"
   import { getContext } from "svelte"
   import type { HTMLInputAttributes } from "svelte/elements"
-  import type { FormContext } from "../types"
 
   interface Props extends HTMLInputAttributes {
     name: string

@@ -1,6 +1,6 @@
 <script lang="ts">
+  import type { FormContext } from "@/types"
   import { setContext } from "svelte"
-  import type { FormContext } from "../types"
 
   interface Props {
     children?: any

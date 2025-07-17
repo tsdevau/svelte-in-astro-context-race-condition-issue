@@ -1,6 +1,6 @@
 <script lang="ts">
-  import FormInput from "./FormInput.svelte"
-  import FormWrapper from "./FormWrapper.svelte"
+  import FormInput from "@components/FormInput.svelte"
+  import FormWrapper from "@components/FormWrapper.svelte"
 </script>
 
 <FormWrapper>
