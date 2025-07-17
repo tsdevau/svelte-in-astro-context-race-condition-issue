@@ -8,7 +8,7 @@
     "paths": {
       "@/*": ["src/*"],
       "@components/*": ["src/components/*"],
-      "@data/*": ["src/data/*"],
+      "@content/*": ["src/content/*"],
       "@icons/*": ["src/icons/*"],
       "@images/*": ["src/images/*"],
       "@layouts/*": ["src/layouts/*"],
@@ -22,6 +22,6 @@
     "target": "ESNext",
     "verbatimModuleSyntax": true
   },
-  "exclude": ["dist", "node_modules", ".claude", "public/pagefind"],
-  "include": [".astro/types.d.ts", "src/**/*", "src/*.d.ts", "scripts/**/*.ts"]
+  "exclude": ["dist", "node_modules", ".claude"],
+  "include": [".astro/types.d.ts", "src/**/*"]
 }

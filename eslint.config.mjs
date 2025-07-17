@@ -1,25 +1,31 @@
 import tsEslint from "@typescript-eslint/eslint-plugin"
 import tsEslintParser from "@typescript-eslint/parser"
 import astroPlugin from "eslint-plugin-astro"
-// import svelte from "eslint-plugin-svelte"
-// import svelteConfig from "./svelte.config.js"
+import svelteParser from "svelte-eslint-parser"
+import svelteConfig from "./svelte.config.js"
 
 /**
  * @type {import('eslint').Linter.Config[]}
  */
 export default [
   {
-    ignores: [
-      "**/.astro/**",
-      "**/backup/**",
-      "**/dist/**",
-      "**/node_modules/**",
-      "**/public/pagefind/**",
-      "**/public/scripts/**",
-    ],
+    ignores: ["**/.astro/**", "**/backup/**", "**/dist/**", "**/node_modules/**"],
   },
   ...astroPlugin.configs["flat/recommended"],
-  // ...svelte.configs.recommended,
+  {
+    files: ["**/*.svelte(.{js,ts})?"],
+    languageOptions: {
+      parser: svelteParser,
+      parserOptions: {
+        svelteConfig,
+        project: "./tsconfig.json",
+        tsconfigRootDir: ".",
+      },
+    },
+    plugins: {
+      "@typescript-eslint": tsEslint,
+    },
+  },
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
@@ -43,14 +49,6 @@ export default [
     },
     settings: {},
   },
-  // {
-  //   files: ["**/*.svelte(.{js,ts})?"],
-  //   languageOptions: {
-  //     parserOptions: {
-  //       svelteConfig,
-  //     },
-  //   },
-  // },
   {
     files: ["**/*.{mjs,js,jsx}"],
     languageOptions: {
