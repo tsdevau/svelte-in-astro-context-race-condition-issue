@@ -6,9 +6,10 @@ There's a race condition in Astro's hydration process when using Svelte 5 compon
 
 ## Environment
 
-- **Astro Version**: Latest (static-first architecture)
-- **Svelte Version**: 5.x with Runes
-- **Runtime**: Cloudflare Workers
+- **Astro Version**: ^5.11.2
+- **Svelte Version**: ^5.36.5 with Runes
+- **Astro Svelte Integration**: @astrojs/svelte ^7.1.0
+- **TypeScript**: ^5.8.3
 - **Hydration Strategy**: `client:load`
 - **Architecture**: Static-first with Astro islands
 
@@ -30,21 +31,23 @@ Child components hydrate first, call `getContext()`, receive `undefined`, and fa
 
 ```svelte
 <script lang="ts">
+  import type { FormContext } from "@/types"
   import { setContext } from "svelte"
-  import type { FormContext } from "../types"
 
-  interface Props {}
+  interface Props {
+    children?: any
+  }
 
   let { children }: Props = $props()
 
   console.log("FormWrapper: Starting initialization")
 
-  const formContext: FormContext = {
-    submitMessage: $state(""),
+  const formContext: FormContext = $state({
+    submitMessage: "",
     setSubmitMessage: (message: string) => {
       formContext.submitMessage = message
     },
-  }
+  })
 
   console.log("FormWrapper: Setting context")
   setContext("form", formContext)
@@ -60,8 +63,8 @@ Child components hydrate first, call `getContext()`, receive `undefined`, and fa
 
 ```svelte
 <script lang="ts">
+  import type { FormContext } from "@/types"
   import { getContext } from "svelte"
-  import type { FormContext } from "../types"
   import type { HTMLInputAttributes } from "svelte/elements"
 
   interface Props extends HTMLInputAttributes {}
@@ -70,7 +73,7 @@ Child components hydrate first, call `getContext()`, receive `undefined`, and fa
 
   console.log("FormInput: Starting initialization")
   const formContext = getContext<FormContext>("form")
-  console.log("FormInput: Context received:", formContext)
+  console.log("FormInput: Context received:", $inspect(formContext))
 
   if (!formContext) {
     console.error("FormInput: No form context found!")
@@ -88,10 +91,17 @@ Child components hydrate first, call `getContext()`, receive `undefined`, and fa
 
 ```astro
 ---
-// src/pages/test.astro
+// src/pages/index.astro
+import FormInput from "@components/FormInput.svelte"
+import FormWrapper from "@components/FormWrapper.svelte"
 ---
 
-<html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Issue Test - Astro Svelte Context Race Condition</title>
+  </head>
   <body>
     <FormWrapper client:load>
       <FormInput

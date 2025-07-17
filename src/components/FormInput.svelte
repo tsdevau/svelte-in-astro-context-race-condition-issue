@@ -3,11 +3,7 @@
   import { getContext } from "svelte"
   import type { HTMLInputAttributes } from "svelte/elements"
 
-  interface Props extends HTMLInputAttributes {
-    name: string
-    type?: string
-    placeholder?: string
-  }
+  interface Props extends HTMLInputAttributes {}
 
   let { name, type = "text", placeholder }: Props = $props()
 
