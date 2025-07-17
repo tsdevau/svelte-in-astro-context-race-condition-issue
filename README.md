@@ -99,7 +99,10 @@ import FormWrapper from "@components/FormWrapper.svelte"
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
     <title>GitHub Issue Test - Astro Svelte Context Race Condition</title>
   </head>
   <body>

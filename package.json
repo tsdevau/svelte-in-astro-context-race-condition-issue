@@ -1,6 +1,34 @@
 {
   "name": "svelte-in-astro-context-race-condition-issue",
+  "displayName": "Svelte in Astro Context Race Condition Issue",
   "version": "0.0.1",
+  "description": "Minimal reproduction case demonstrating hydration timing race condition when using Svelte 5's context API within Astro islands",
+  "keywords": [
+    "astro",
+    "svelte",
+    "svelte5",
+    "context",
+    "hydration",
+    "race-condition",
+    "bug-report",
+    "islands",
+    "reproduction",
+    "astro-islands"
+  ],
+  "homepage": "https://github.com/tsdevau/svelte-in-astro-context-race-condition-issue/",
+  "bugs": {
+    "url": "https://github.com/tsdevau/svelte-in-astro-context-race-condition-issue/issues/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsdevau/svelte-in-astro-context-race-condition-issue/"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "@tsdevau",
+    "email": "github@tsdev.au",
+    "url": "https://github.com/tsdevau/svelte-in-astro-context-race-condition-issue/"
+  },
   "type": "module",
   "scripts": {
     "build": "astro build",
